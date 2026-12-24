@@ -266,17 +266,12 @@ class MainActivity : AppCompatActivity() {
             else -> "${prefs.botElo} Elo"
         }
         tvStatus.text = buildString {
-            append("Accessibility: ").append(if (a11yOn) "ON" else "OFF").append("
-")
-            append("Target app: ").append(prefs.targetPackage.ifEmpty { "(not set)" }).append("
-")
-            append("Mode: ").append(prefs.timeControl).append(" | ").append(strengthText).append("
-")
-            append("OpenCV: ").append(if (BoardDetector.ensureInit()) "Ready" else "Unavailable").append("
-")
-            append("Saved piece templates: ").append(tplCount).append("/13
-")
-            append("Stockfish binary: ").append(if (engineReady) "Found" else "Built via GitHub Actions")
+            appendLine("Accessibility: ${if (a11yOn) "ON" else "OFF"}")
+            appendLine("Target app: ${prefs.targetPackage.ifEmpty { "(not set)" }}")
+            appendLine("Mode: ${prefs.timeControl} | $strengthText")
+            appendLine("OpenCV: ${if (BoardDetector.ensureInit()) "Ready" else "Unavailable"}")
+            appendLine("Saved piece templates: $tplCount/13")
+            append("Stockfish binary: ${if (engineReady) "Found" else "Built via GitHub Actions"}")
         }
     }
 }

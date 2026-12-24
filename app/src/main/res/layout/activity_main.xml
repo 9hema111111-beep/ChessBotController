@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chess Bot Controller"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status: checking..."
+            android:paddingBottom="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Target Game Package Name" />
+
+        <EditText
+            android:id="@+id/etPackageName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g. org.lichess.mobileapp"
+            android:inputType="textNoSuggestions"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Time Control (Speed)"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgTimeControl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <RadioButton
+                android:id="@+id/rbBullet"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Bullet" />
+
+            <RadioButton
+                android:id="@+id/rbBlitz"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Blitz" />
+
+            <RadioButton
+                android:id="@+id/rbRapid"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Rapid" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bot Mode"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgPlayMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <RadioButton
+                android:id="@+id/rbStockfish"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Stockfish" />
+
+            <RadioButton
+                android:id="@+id/rbRandom"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Random Moves" />
+        </RadioGroup>
+
+        <Switch
+            android:id="@+id/swMaxStrength"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Max Stockfish Strength (Full Power)"
+            android:checked="false"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvEloLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bot Elo: 1800"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/sbElo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="1870"
+            android:progress="480"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Board Bounds in Pixels (Left, Top, Size)" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/etLeft"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Left"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/etTop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Top"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/etSize"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Size"
+                android:inputType="number" />
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/swPlayingWhite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Playing as White (bottom side)"
+            android:checked="true"
+            android:layout_marginBottom="8dp" />
+
+        <Switch
+            android:id="@+id/swUseDrag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Use drag gesture instead of tap-tap"
+            android:checked="false"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnQuickSetup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bot Setup Wizard (Time / Mode / Elo)"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Settings"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnAccessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Open Accessibility Settings"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calibrate Board on Screen (8x8 Overlay)"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnCapture"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Grant Screen Capture (MediaProjection)"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnTestMove"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Queue Test Move (e2 -> e4) on Next Target Open"
+            android:layout_marginBottom="12dp" />
+
+    </LinearLayout>
+</ScrollView>

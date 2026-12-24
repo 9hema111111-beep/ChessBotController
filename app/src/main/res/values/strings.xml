@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Chess Bot Controller</string>
+    <string name="accessibility_description">Controls a single configured open-source chess app by reading its active state and dispatching piece move gestures.</string>
+</resources>
